@@ -446,11 +446,11 @@ function Get-ForgeMaterializerTextHash([string]$Text) {
     finally { $sha.Dispose() }
 }
 
-# Canonical UI metadata uses plain or folded YAML descriptions, not arbitrary YAML.
-function Get-UiAdapterDescription {
+# Read plain or folded YAML discovery descriptions from canonical frontmatter.
+function Get-CanonicalAdapterDescription {
     param([string]$Canonical)
     $lines = [IO.File]::ReadAllLines($Canonical)
-    if ($lines.Count -eq 0 -or $lines[0] -cne '---') { throw "canonical UI frontmatter missing: $Canonical" }
+    if ($lines.Count -eq 0 -or $lines[0] -cne '---') { throw "canonical frontmatter missing: $Canonical" }
     $parts = [Collections.Generic.List[string]]::new()
     $folded = $false
     foreach ($line in ($lines | Select-Object -Skip 1)) {
@@ -467,7 +467,7 @@ function Get-UiAdapterDescription {
         }
     }
     if ($parts.Count) { return $parts -join ' ' }
-    throw "canonical UI discovery description missing: $Canonical"
+    throw "canonical discovery description missing: $Canonical"
 }
 
 function Render-Adapter {
@@ -475,8 +475,12 @@ function Render-Adapter {
     $name = [IO.Path]::GetFileNameWithoutExtension($Destination)
     if ([IO.Path]::GetFileName($Destination) -eq "SKILL.md") { $name = Split-Path (Split-Path $Destination -Parent) -Leaf }
     $description = "Forge adapter for $name"
-    if ($CanonicalPath -in @('.forge/skills/ui-design/SKILL.template.md', '.forge/agents/forge-ui-qa.md')) {
-        $description = Get-UiAdapterDescription (Join-Path $Target ($CanonicalPath -replace '/', '\'))
+    if ($CanonicalPath -in @(
+        '.forge/skills/ui-design/SKILL.template.md',
+        '.forge/skills/product-demo-video/SKILL.template.md',
+        '.forge/agents/forge-ui-qa.md'
+    )) {
+        $description = Get-CanonicalAdapterDescription (Join-Path $Target ($CanonicalPath -replace '/', '\'))
     }
     if ($CanonicalPath -in @(
         '.forge/workflows/opinion.md',
@@ -837,6 +841,17 @@ function Get-RetiredWorkflowSkills([object[]]$Rows) {
         }
     }
     foreach ($row in $Rows) {
+        if ($row.Scope -eq 'project' -and $row.Kind -in @('canonical', 'adapter') -and
+            $row.CanonicalPath.StartsWith('.forge/skills/product-demo-video/', [StringComparison]::Ordinal)) {
+            $relative = $row.Destination
+            Assert-NoLinkAncestor $Target $relative
+            $path = Join-Path $Target $relative
+            if ((Test-Path -LiteralPath $path) -and
+                (-not (Test-Path -LiteralPath $path -PathType Leaf) -or
+                 $hashes[$relative] -cne (Get-FileRevision $path))) {
+                throw "custom or unproven product demo video skill collision: $relative; move it aside, rerun setup, then reconcile custom content"
+            }
+        }
         if ($row.Kind -ne 'tombstone' -or $row.Host -ne 'codex' -or $row.Scope -ne 'project' -or $row.Ownership -ne 'forge-generated') { continue }
         $old = $row.Destination
         $short = $old.Replace('/workflow-', '/')

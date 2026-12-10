@@ -142,9 +142,8 @@ install_canonical_file() {
     case "$destination" in *.sh|*/bin/*|*/verify-runtime|*/qualify-*) chmod +x "$destination" 2>/dev/null || true ;; esac
 }
 
-# The two UI sources use plain or folded YAML descriptions. Keep their discovery
-# text without adding a general YAML parser to the installer.
-ui_adapter_description() {
+# Read plain or folded YAML discovery descriptions from canonical frontmatter.
+canonical_adapter_description() {
     awk '
         NR == 1 && /^---\r?$/ { frontmatter=1; next }
         frontmatter && /^---\r?$/ { exit }
@@ -174,9 +173,9 @@ render_adapter() {
     esac
     description="Forge adapter for $name"
     case "$canonical_path" in
-        .forge/skills/ui-design/SKILL.template.md|.forge/agents/forge-ui-qa.md)
-            description=$(ui_adapter_description "$MATERIALIZE_TARGET/$canonical_path") || {
-                echo "BLOCKED: canonical UI discovery description missing: $canonical_path" >&2
+        .forge/skills/ui-design/SKILL.template.md|.forge/skills/product-demo-video/SKILL.template.md|.forge/agents/forge-ui-qa.md)
+            description=$(canonical_adapter_description "$MATERIALIZE_TARGET/$canonical_path") || {
+                echo "BLOCKED: canonical discovery description missing: $canonical_path" >&2
                 return 1
             }
             ;;
@@ -550,6 +549,15 @@ workflow_skill_cleanup() {
         [ "$1" = check ] || return 0
         local kind source destination platform host scope ownership canonical revision
         while IFS=$'\t' read -r kind source destination platform host scope ownership canonical revision; do
+            case "$kind:$canonical" in
+                canonical:.forge/skills/product-demo-video/*|adapter:.forge/skills/product-demo-video/*)
+                    assert_no_link_ancestors "$MATERIALIZE_TARGET" "$destination" || return 1
+                    if [ -e "$MATERIALIZE_TARGET/$destination" ]; then
+                        echo "BLOCKED: Python 3 is required to reconcile existing product demo video skill files safely: $destination" >&2
+                        return 1
+                    fi
+                    ;;
+            esac
             [ "$kind:$host:$ownership" = tombstone:codex:forge-generated ] || continue
             for destination in "$destination" "${destination/\/workflow-/\/}"; do
                 assert_no_link_ancestors "$MATERIALIZE_TARGET" "$destination" || return 1

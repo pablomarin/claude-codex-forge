@@ -44,6 +44,19 @@ try {
     $expected = Get-ExpectedDescription (Join-Path $repo 'skills\ui-design\SKILL.template.md')
     Assert-Description '.claude\skills\ui-design\SKILL.md' $expected
     Assert-Description '.agents\skills\ui-design\SKILL.md' $expected
+    $videoSkill = 'skills\product-demo-video'
+    $expected = Get-ExpectedDescription (Join-Path $repo "$videoSkill\SKILL.template.md")
+    foreach ($hostDirectory in @('.claude', '.agents')) {
+        $adapter = "$hostDirectory\$videoSkill\SKILL.md"
+        Assert-Description $adapter $expected
+        Assert-Ui ((Read-Ui $adapter).Contains('.forge/skills/product-demo-video/SKILL.template.md')) "$hostDirectory loads the canonical video skill"
+    }
+    foreach ($relative in @('SKILL.template.md', 'references\story-and-motion.md', 'references\shot-map-and-qa.md')) {
+        $sourceFile = Join-Path $repo "$videoSkill\$relative"
+        $installedFile = Join-Path $project ".forge\$videoSkill\$relative"
+        Assert-Ui ((Test-Path -LiteralPath $installedFile) -and
+            (Get-FileHash -LiteralPath $installedFile).Hash -ceq (Get-FileHash -LiteralPath $sourceFile).Hash) "canonical video skill ships $relative"
+    }
     Assert-Ui (Test-Path (Join-Path $project '.forge\agents\forge-ui-qa.md')) 'canonical UI QA role installed'
     $expected = Get-ExpectedDescription (Join-Path $repo 'agents\forge-ui-qa.md')
     Assert-Description '.claude\agents\forge-ui-qa.md' $expected
@@ -84,6 +97,16 @@ try {
     Invoke-UiMaterialize
     $expected = 'Inspect "premium" UI & movement | contrast \ clarity. Use for every user-facing interface.'
     foreach ($relative in @('.claude\skills\ui-design\SKILL.md', '.agents\skills\ui-design\SKILL.md', '.claude\agents\forge-ui-qa.md', '.codex\agents\forge-ui-qa.toml')) { Assert-Description $relative $expected }
+
+    $source = $repo
+    $project = Join-Path $scratch 'collision'
+    $custom = Join-Path $project ".claude\$videoSkill\SKILL.md"
+    [IO.Directory]::CreateDirectory((Split-Path $custom -Parent)) | Out-Null
+    [IO.File]::WriteAllText($custom, "Project-owned video skill", $utf8)
+    $collision = ''
+    try { Invoke-UiMaterialize } catch { $collision = $_.Exception.Message }
+    Assert-Ui ($collision.Contains('.claude/skills/product-demo-video/SKILL.md')) 'materializer names the existing video skill collision'
+    Assert-Ui ([IO.File]::ReadAllText($custom) -ceq 'Project-owned video skill') 'project-owned video skill is unchanged'
 } catch {
     $script:failures++
     Write-Host "FAIL materialization: $($_.Exception.Message)"

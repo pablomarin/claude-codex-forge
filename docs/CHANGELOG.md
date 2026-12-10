@@ -2,6 +2,15 @@
 
 All notable changes to claude-codex-forge.
 
+## 6.6.0 — 2026-12-09
+
+### Add the product demo video skill
+
+The shared skill and its two guides cover narration, capture of real product evidence,
+phrase-level motion, captions, sound, and final export checks for product demos and walkthroughs.
+Forge installs skill adapters in Claude Code and Codex with the same discovery
+description and checks ownership before replacing an existing skill file.
+
 ## 6.5.4 — 2026-10-30
 
 ### Keep conversational replies quiet and finalize release history once

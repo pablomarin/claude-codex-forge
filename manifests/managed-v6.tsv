@@ -38,6 +38,9 @@ canonical	skills/council/references/advisors.md	.forge/skills/council/references
 canonical	skills/council/references/output-schema.md	.forge/skills/council/references/output-schema.md	all	shared	project	forge-canonical	.forge/skills/council/references/output-schema.md	v6
 canonical	skills/council/references/peer-review-protocol.md	.forge/skills/council/references/peer-review-protocol.md	all	shared	project	forge-canonical	.forge/skills/council/references/peer-review-protocol.md	v6
 canonical	skills/generate-image/SKILL.template.md	.forge/skills/generate-image/SKILL.template.md	all	shared	project	forge-canonical	.forge/skills/generate-image/SKILL.template.md	v6
+canonical	skills/product-demo-video/SKILL.template.md	.forge/skills/product-demo-video/SKILL.template.md	all	shared	project	forge-canonical	.forge/skills/product-demo-video/SKILL.template.md	v6
+canonical	skills/product-demo-video/references/shot-map-and-qa.md	.forge/skills/product-demo-video/references/shot-map-and-qa.md	all	shared	project	forge-canonical	.forge/skills/product-demo-video/references/shot-map-and-qa.md	v6
+canonical	skills/product-demo-video/references/story-and-motion.md	.forge/skills/product-demo-video/references/story-and-motion.md	all	shared	project	forge-canonical	.forge/skills/product-demo-video/references/story-and-motion.md	v6
 canonical	skills/release/SKILL.template.md	.forge/skills/release/SKILL.template.md	all	shared	project	forge-canonical	.forge/skills/release/SKILL.template.md	v6
 canonical	skills/ui-design/SKILL.template.md	.forge/skills/ui-design/SKILL.template.md	all	shared	project	forge-canonical	.forge/skills/ui-design/SKILL.template.md	v6
 canonical	skills/ui-design/references/21st-dev-components.md	.forge/skills/ui-design/references/21st-dev-components.md	all	shared	project	forge-canonical	.forge/skills/ui-design/references/21st-dev-components.md	v6
@@ -150,6 +153,8 @@ adapter	templates/adapters/claude-skill.template.md	.claude/skills/council/SKILL
 adapter	templates/adapters/codex-skill.template.md	.agents/skills/council/SKILL.md	all	codex	project	forge-generated	.forge/skills/council/SKILL.template.md	v6
 adapter	templates/adapters/claude-skill.template.md	.claude/skills/generate-image/SKILL.md	all	claude	project	forge-generated	.forge/skills/generate-image/SKILL.template.md	v6
 adapter	templates/adapters/codex-skill.template.md	.agents/skills/generate-image/SKILL.md	all	codex	project	forge-generated	.forge/skills/generate-image/SKILL.template.md	v6
+adapter	templates/adapters/claude-skill.template.md	.claude/skills/product-demo-video/SKILL.md	all	claude	project	forge-generated	.forge/skills/product-demo-video/SKILL.template.md	v6
+adapter	templates/adapters/codex-skill.template.md	.agents/skills/product-demo-video/SKILL.md	all	codex	project	forge-generated	.forge/skills/product-demo-video/SKILL.template.md	v6
 adapter	templates/adapters/claude-skill.template.md	.claude/skills/release/SKILL.md	all	claude	project	forge-generated	.forge/skills/release/SKILL.template.md	v6
 adapter	templates/adapters/codex-skill.template.md	.agents/skills/release/SKILL.md	all	codex	project	forge-generated	.forge/skills/release/SKILL.template.md	v6
 adapter	templates/adapters/claude-skill.template.md	.claude/skills/ui-design/SKILL.md	all	claude	project	forge-generated	.forge/skills/ui-design/SKILL.template.md	v6
