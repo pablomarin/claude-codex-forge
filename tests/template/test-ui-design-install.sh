@@ -50,6 +50,22 @@ expected=$(expected_description "$REPO_ROOT/skills/ui-design/SKILL.template.md")
 assert_description "$PROJECT/.claude/skills/ui-design/SKILL.md" "$expected" 'Claude preserves the complete UI design trigger'
 assert_description "$PROJECT/.agents/skills/ui-design/SKILL.md" "$expected" 'Codex preserves the complete UI design trigger'
 
+start_test 'product demo video is installed and discoverable in both hosts'
+video_skill=skills/product-demo-video
+expected=$(expected_description "$REPO_ROOT/$video_skill/SKILL.template.md")
+for host in .claude .agents; do
+    adapter="$PROJECT/$host/$video_skill/SKILL.md"
+    assert_description "$adapter" "$expected" "$host preserves the video skill trigger"
+    assert_contains "$adapter" ".forge/$video_skill/SKILL.template.md" "$host loads the canonical video skill"
+done
+for relative in SKILL.template.md references/story-and-motion.md references/shot-map-and-qa.md; do
+    if cmp -s "$PROJECT/.forge/$video_skill/$relative" "$REPO_ROOT/$video_skill/$relative"; then
+        pass "canonical video skill ships $relative"
+    else
+        fail "canonical video skill missing or different: $relative"
+    fi
+done
+
 start_test 'UI QA is installed with browser capabilities and canonical role discovery'
 assert_file_exists "$PROJECT/.forge/agents/forge-ui-qa.md" 'shared role installed'
 if [ -f "$REPO_ROOT/agents/forge-ui-qa.md" ]; then
@@ -105,4 +121,14 @@ expected='Inspect "premium" UI & movement | contrast \ clarity. Use for every us
 for relative in .claude/skills/ui-design/SKILL.md .agents/skills/ui-design/SKILL.md .claude/agents/forge-ui-qa.md .codex/agents/forge-ui-qa.toml; do
     assert_description "$PROJECT/$relative" "$expected" "$relative round-trips escaped metadata"
 done
+
+start_test 'existing project-owned video skill is preserved'
+MATERIALIZE_SOURCE="$REPO_ROOT"
+PROJECT="$CASE/collision"
+custom="$PROJECT/.agents/$video_skill/SKILL.md"
+mkdir -p "$(dirname "$custom")"
+printf 'Project-owned video skill\n' > "$custom"
+if materialize; then fail 'materializer accepted an unowned video skill'; else pass 'materializer detects the video skill collision'; fi
+assert_contains "$CASE/install.log" ".agents/$video_skill/SKILL.md" 'collision names the existing skill'
+assert_equals "$(cat "$custom")" 'Project-owned video skill' 'project-owned video skill is unchanged'
 report 'ui-design-install'

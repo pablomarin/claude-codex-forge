@@ -251,7 +251,7 @@ def read_tsv(path: Path, expected_fields: int) -> list[list[str]]:
 
 
 def workflow_skill_renames(repo_root: Path, target: Path, check_destinations: bool = True) -> dict[str, str]:
-    """Prove v6 wrapper ownership before replacing short names or retiring old ones."""
+    """Check skill ownership before installing new paths or retiring old wrappers."""
     rows = read_tsv(repo_root / "manifests/managed-v6.tsv", 9)
     renamed = [row for row in rows if row[0] == "tombstone" and row[4:7] == ["codex", "project", "forge-generated"]]
     receipt = relative_path(".forge/installed-files.tsv")
@@ -260,6 +260,22 @@ def workflow_skill_renames(repo_root: Path, target: Path, check_destinations: bo
     if (target / receipt).exists():
         for path, digest, _revision in read_tsv(target / receipt, 3):
             hashes[path] = None if path in hashes else digest
+    if check_destinations:
+        for kind, _, relative, _, _, scope, _, canonical, _ in rows:
+            if (
+                scope != "project"
+                or kind not in {"canonical", "adapter"}
+                or not canonical.startswith(".forge/skills/product-demo-video/")
+            ):
+                continue
+            path = relative_path(relative)
+            reject_link_ancestors(target, path)
+            full = target / path
+            if full.exists() and (not full.is_file() or hashes.get(relative) != sha256_path(full)):
+                raise RefreshBlocked(
+                    f"custom or unproven product demo video skill collision: {relative}; "
+                    "move it aside, rerun setup, then reconcile custom content"
+                )
     retired: dict[str, str] = {}
     for row in renamed:
         old, canonical = row[2], row[7]

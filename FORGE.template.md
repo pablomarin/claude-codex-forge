@@ -41,6 +41,9 @@ For Forge source development, the local gate is `tests/template/run-fast.sh`, no
   Dispatch independent `forge-ui-qa` for rendered browser acceptance and include
   its outcome in the existing E2E evidence as specified by the skill.
 
+- For narrated product explainers, animated software demos, and feature walkthrough videos,
+  read `.forge/skills/product-demo-video/SKILL.template.md` before scripting or production.
+
 - The agent running in the developer's current host is the main agent for that session. There is
   no permanent main-engine preference and no workflow lease.
 - Run `.forge/hooks/lib/workflow-state.sh show` before resuming work (PowerShell:

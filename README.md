@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
-  <a href="#version-history"><img alt="Version" src="https://img.shields.io/badge/version-6.5.4-blue?style=flat-square"></a>
+  <a href="#version-history"><img alt="Version" src="https://img.shields.io/badge/version-6.6.0-blue?style=flat-square"></a>
   <a href="docs/getting-started.md"><img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square"></a>
   <a href="https://code.claude.com"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-enabled-purple?style=flat-square"></a>
   <a href="https://developers.openai.com/codex/"><img alt="Codex CLI" src="https://img.shields.io/badge/Codex_CLI-supported-orange?style=flat-square"></a>
@@ -391,7 +391,7 @@ your-project/
 │   ├── workflows/                  # Feature, bug, opinion, goal, PRD, finish
 │   ├── rules/                      # Testing, security, memory, styles, workflow
 │   ├── agents/                     # Producer, reviewer, research, verify roles
-│   ├── skills/                     # Council, release, UI, image generation
+│   ├── skills/                     # Council, release, UI, image generation, product demo video
 │   ├── hooks/                      # Shared Bash + PowerShell enforcement
 │   ├── bin/                        # Runtime qualification helpers
 │   ├── local/                      # Gitignored state, reviews, evidence, memory
@@ -404,6 +404,9 @@ your-project/
 │   └── ...                         # ADRs, plans, PRDs, research, solutions
 └── tests/e2e/                      # Use cases and local reports
 ```
+
+Use `/product-demo-video` in Claude Code or `$product-demo-video` in Codex to create narrated
+product explainers, animated demos, and feature walkthroughs.
 
 ### One source of truth, two native adapters
 
@@ -555,6 +558,7 @@ Recent releases:
 
 | Version | Date       | Highlights                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 6.6.0 | 2026-12-09 | **Product demo videos.** Create animated explainers and walkthroughs from a shot map, real product evidence, and synchronized narration, motion, and captions in either host. |
 | 6.5.0 | 2026-10-23 | **Premium UI across websites and apps.** Restore 21st.dev-first component discovery, preserve implicit UI skill triggers, and require independent browser UI QA with separate visual-quality and usability acceptance. Concise copy, considered motion and layered visual systems apply to all design modes. |
 | 6.4.13 | 2026-10-22 | **Connected development by default.** Normal installs, upgrades and Forge worktrees configure Claude shell access and Codex networking automatically. No connectivity flag or selection marker is required; unrelated settings, native command permissions and reviewer isolation are preserved. |
 | 6.4.12 | 2026-10-22 | **Connected development and fewer repeated checks.** An explicit local Claude setup option supports reviewers, Docker and database tools while preserving permissions and reviewer isolation. Development Stop feedback waits for finalization; eligible declared prose corrections retain original certification through a recomputed documentation closure. |
